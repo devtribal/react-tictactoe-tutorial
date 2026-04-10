@@ -1,36 +1,37 @@
 import { useState } from "react";
 
-function Square() {
-  const [value, setValue] = useState(null);
-  function handleClick() {
-    setValue("X");
-  }
+function Square({value, onSquareClick}) {
   
-  return <button onClick={ handleClick }>{value}</button>;
+  return <button className="square" onClick={onSquareClick}>{value}</button>;
 }
 
-function board() {
+function Board() {
+  const [squares, setSquares] = useState(Array(9).fill(null));
+  function onSquareClick() {
+    setSquares('X');
+  }
+
   return (
     <>
-      <div>
-        <Square />
-        <Square />
-        <Square />
+      <div className="board">
+        <Square value={squares[0]}/>
+        <Square value={squares[1]}/>
+        <Square value={squares[2]}/>
       </div>
       
-      <div>
-        <Square />
-        <Square />
-        <Square />
+      <div className="board">
+        <Square value={squares[3]}/>
+        <Square value={squares[4]}/>
+        <Square value={squares[5]}/>
       </div>
 
-      <div>
-        <Square />
-        <Square />
-        <Square />
+      <div className="board">
+        <Square value={squares[6]}/>
+        <Square value={squares[7]}/>
+        <Square value={squares[8]}/>
       </div>
     </>
   );
 }
 
-export default board
+export default Board

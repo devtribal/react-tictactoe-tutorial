@@ -1,1 +1,20 @@
+.square {
+  width: 100px;
+  height: 100px;
+  font-size: 3em;
 
+  border-radius: 12px;
+  background-color: #628141;
+  color: white;
+
+  margin: 7px;
+  border: 0px;
+}
+
+body {
+  background-color: #1B211A;
+}
+
+.board {
+  display: flex;
+}
